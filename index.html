@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Radar de Passagens — Março/2027</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="✈️ Radar de Passagens — Março/2027">
@@ -15,103 +15,216 @@
 <meta name="twitter:title" content="✈️ Radar de Passagens — Março/2027">
 <meta name="twitter:description" content="Menores preços vigiados 3× ao dia: Lisboa R$ 1.949 · Variante TP82 R$ 1.770 (abaixo do alvo) · Volta de Istambul, Miami, Fort Lauderdale e Toronto.">
 <meta name="twitter:image" content="https://institutomacaia.github.io/radar-de-passagens/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
+  :root { --bg:#0F172A; --bg2:#1E293B; --line:#334155; --amarelo:#FACC15; --card:#F8FAFC; --ink:#0F172A; --mut:#64748B; --verde:#1E7B34; --vermelho:#C0452F; --dourado:#B98A12; }
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family:-apple-system,'Segoe UI',Roboto,sans-serif; background:#0f172a; color:#e2e8f0; padding:20px 14px 40px; }
-  .wrap { max-width:640px; margin:0 auto; }
-  h1 { font-size:22px; font-weight:700; text-align:center; }
-  .sub { text-align:center; color:#94a3b8; font-size:13px; margin:6px 0 20px; }
-  .card { background:#1e293b; border:1px solid #334155; border-radius:14px; padding:16px; margin-bottom:12px; }
-  .rota { font-size:15px; font-weight:600; line-height:1.35; }
-  .data { color:#94a3b8; font-size:12px; margin-top:2px; }
-  .preco { font-size:28px; font-weight:800; color:#facc15; margin:10px 0 2px; }
-  .detalhe { font-size:13px; color:#cbd5e1; }
-  .fonte { font-size:12px; color:#94a3b8; margin-top:2px; }
-  .alvo { display:inline-block; font-size:11px; font-weight:700; padding:3px 8px; border-radius:999px; margin-top:10px; }
-  .abaixo { background:#14532d; color:#86efac; }
-  .acima { background:#3f3f46; color:#d4d4d8; }
-  .nota { font-size:12px; color:#a5b4fc; margin-top:8px; line-height:1.45; }
-  .rodape { text-align:center; color:#64748b; font-size:12px; margin-top:18px; line-height:1.6; }
+  body { font-family:'Inter',-apple-system,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:#E2E8F0; }
+  .wrap { max-width:660px; margin:0 auto; padding:22px 14px 44px; }
+  header { text-align:center; padding:8px 4px 4px; }
+  .aviao { font-size:40px; line-height:1; }
+  h1 { font-family:'Anton',sans-serif; font-weight:400; font-size:34px; letter-spacing:1px; color:var(--amarelo); margin-top:8px; text-transform:uppercase; }
+  .sub { color:#94A3B8; font-size:13px; margin-top:6px; line-height:1.55; }
+  .individual { display:inline-block; margin-top:12px; background:rgba(250,204,21,.12); border:1px solid rgba(250,204,21,.55); color:var(--amarelo); font-size:12px; font-weight:700; padding:6px 12px; border-radius:999px; }
+  .card { background:var(--card); color:var(--ink); border-radius:16px; padding:18px; margin-top:14px; box-shadow:0 4px 18px rgba(0,0,0,.35); }
+  .card h2 { font-size:16px; font-weight:700; line-height:1.35; }
+  .meta { color:var(--mut); font-size:12px; margin-top:3px; }
+  .linha { display:flex; align-items:center; gap:10px; margin-top:12px; flex-wrap:wrap; }
+  .preco { font-size:31px; font-weight:800; letter-spacing:-.5px; }
+  .preco.espera { font-size:19px; color:var(--mut); }
+  .selo { background:var(--verde); color:#fff; font-size:10.5px; font-weight:800; padding:4px 9px; border-radius:999px; letter-spacing:.5px; }
+  .var { font-size:13px; font-weight:700; }
+  .var.sobe { color:var(--vermelho); } .var.desce { color:var(--verde); } .var.zero { color:var(--mut); font-weight:600; }
+  .det { font-size:13.5px; margin-top:7px; color:#334155; line-height:1.45; }
+  .det .site { color:var(--dourado); font-weight:700; }
+  .nota { color:var(--mut); font-size:12.5px; margin-top:4px; line-height:1.45; }
+  .alvo { color:var(--mut); font-size:12.5px; margin-top:6px; }
+  .alvo b { color:var(--ink); }
+  .rodape-card { display:flex; justify-content:space-between; align-items:flex-end; margin-top:12px; border-top:1px solid #E2E8F0; padding-top:10px; gap:10px; }
+  .hist { display:flex; gap:13px; flex-wrap:wrap; }
+  .hist div { font-size:10.5px; color:var(--mut); text-align:center; }
+  .hist b { display:block; color:var(--ink); font-size:12px; margin-top:1px; }
+  .spark { flex:none; opacity:.9; }
+  .busca-ok { display:none; margin-top:12px; background:#FEF9C3; border:1px solid #FDE68A; color:#854D0E; border-radius:10px; padding:10px 12px; font-size:13px; font-weight:600; line-height:1.45; }
+  .card-acoes { display:flex; gap:9px; margin-top:14px; flex-wrap:wrap; }
+  .btn-buscar { flex:1 1 130px; background:var(--amarelo); color:var(--ink); border:none; border-radius:10px; padding:12px; font-size:14.5px; font-weight:800; cursor:pointer; font-family:inherit; }
+  .btn-buscar:active { filter:brightness(.93); }
+  .btn-comprar { flex:1 1 130px; text-align:center; text-decoration:none; background:var(--verde); color:#fff; border-radius:10px; padding:12px; font-size:14.5px; font-weight:700; }
+  .btn-excluir { background:#fff; color:var(--vermelho); border:1px solid #F0C6BE; border-radius:10px; padding:12px 15px; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit; }
+  .add { background:#FFFBEB; border:1.5px dashed #D9B93B; }
+  .add h2 { font-size:16px; }
+  .add p { color:var(--mut); font-size:12.5px; margin-top:4px; line-height:1.45; }
+  form { margin-top:14px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  form label { font-size:11.5px; font-weight:700; color:var(--ink); letter-spacing:.3px; text-transform:uppercase; }
+  form input { width:100%; margin-top:5px; padding:11px 12px; border:1px solid #CBD5E1; border-radius:10px; font-size:15px; background:#fff; color:var(--ink); font-family:inherit; }
+  form input:focus { outline:2px solid #FDE68A; border-color:var(--amarelo); }
+  .full { grid-column:1 / -1; }
+  form button { grid-column:1 / -1; background:var(--bg); color:#fff; border:none; border-radius:11px; padding:13px; font-size:15px; font-weight:700; cursor:pointer; font-family:inherit; }
+  .ok { display:none; margin-top:12px; background:#E7F4EA; border:1px solid #BFE3C8; color:var(--verde); border-radius:10px; padding:11px 13px; font-size:13.5px; font-weight:600; line-height:1.45; }
+  .vazio { text-align:center; color:#94A3B8; font-size:14px; padding:26px 10px 6px; line-height:1.6; }
+  footer { text-align:center; color:#64748B; font-size:12px; margin-top:22px; line-height:1.65; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>✈️ Radar de Passagens</h1>
-  <p class="sub">Viagem março/2027 · só ida em cada trecho · 1 adulto · mala de mão<br>Atualizado em 30/12/2026, às 14:22</p>
+  <header>
+    <div class="aviao">✈️</div>
+    <h1>Radar de Passagens</h1>
+    <p class="sub">Menores preços vigiados 3× ao dia · só ida em cada trecho · 1 adulto · mala de mão<br>Última varredura: <b>31/12/2026, às 06:22</b></p>
+    <span class="individual">🔒 Seu radar individual — suas rotas ficam salvas neste aparelho</span>
+  </header>
 
-  <div class="card">
-    <div class="rota">Ida São Paulo → Lisboa</div>
-    <div class="data">16/03/2027</div>
-    <div class="preco">R$ 1.949</div>
-    <div class="detalhe">GOL · 05:05–21:45 via GIG · 13h40</div>
-    <div class="fonte">Menor preço: Skyscanner</div>
-    <span class="alvo acima">Alvo: menos de R$ 1.800</span>
+  <div class="card add">
+    <h2>➕ Adicionar destino</h2>
+    <p>Preencha e envie: o destino entra no seu radar. Depois toque em <b>Buscar</b> no cartão dele pra pedir a varredura de preço.</p>
+    <form id="formAdd">
+      <div><label for="f-origem">Origem</label><input id="f-origem" name="origem" required placeholder="Ex.: São Paulo (GRU)"></div>
+      <div><label for="f-destino">Destino</label><input id="f-destino" name="destino" required placeholder="Ex.: Lisboa (LIS)"></div>
+      <div><label for="f-data">Data do voo</label><input id="f-data" name="data" type="date" required></div>
+      <div><label for="f-alvo">Alvo de preço (opcional)</label><input id="f-alvo" name="alvo" type="number" min="0" step="1" placeholder="R$"></div>
+      <button type="submit">Adicionar ao meu radar</button>
+    </form>
+    <div class="ok" id="okMsg">✓ Destino adicionado ao seu radar! Toque em <b>Buscar</b> no cartão dele pra pedir a primeira varredura.</div>
   </div>
 
-  <div class="card">
-    <div class="rota">Variante TP82 — São Paulo → Madri via Lisboa (desce em Lisboa)</div>
-    <div class="data">16/03/2027</div>
-    <div class="preco">R$ 1.770</div>
-    <div class="detalhe">TAP · TP82 via Lisboa · 20h50</div>
-    <div class="fonte">Menor preço: Kiwi.com</div>
-    <span class="alvo abaixo">✅ ABAIXO DO ALVO de R$ 1.797</span>
-    <p class="nota">TP82 confirmado nos detalhes. No Skyscanner também R$ 1.770, sem exibir o número do voo.</p>
-  </div>
+  <div id="cards"></div>
 
-  <div class="card">
-    <div class="rota">Volta Istambul → São Paulo</div>
-    <div class="data">24/03/2027</div>
-    <div class="preco">R$ 3.054</div>
-    <div class="detalhe">Air Europa via Madri · 1 escala · bilhete único · 19h45</div>
-    <div class="fonte">Menor preço válido: Kiwi.com</div>
-    <span class="alvo acima">Alvo: R$ 2.700 ou menos</span>
-  </div>
-
-  <div class="card">
-    <div class="rota">São Paulo → Toronto</div>
-    <div class="data">16/03/2027</div>
-    <div class="preco">R$ 1.956</div>
-    <div class="detalhe">United via Chicago (ORD) · 1 escala · 16h48</div>
-    <div class="fonte">Menor preço: Skyscanner</div>
-    <span class="alvo acima">Alvo: R$ 1.350</span>
-  </div>
-
-  <div class="card">
-    <div class="rota">Miami ida — São Paulo → Miami</div>
-    <div class="data">16/03/2027</div>
-    <div class="preco">R$ 1.660</div>
-    <div class="detalhe">Arajet via Punta Cana · com mala de mão</div>
-    <div class="fonte">Menor preço: Skyscanner</div>
-    <p class="nota">Sem mala: R$ 1.315 (autotransbordo, Kiwi) · R$ 1.352 Arajet (Google).</p>
-  </div>
-
-  <div class="card">
-    <div class="rota">Miami volta — Miami → São Paulo</div>
-    <div class="data">24/03/2027</div>
-    <div class="preco">R$ 1.798</div>
-    <div class="detalhe">Arajet via Punta Cana · com mala de mão</div>
-    <div class="fonte">Menor preço: Skyscanner</div>
-    <p class="nota">Sem mala: R$ 1.062 (Kayak). Subiu R$ 482 na última rodada.</p>
-  </div>
-
-  <div class="card">
-    <div class="rota">Fort Lauderdale ida — São Paulo → Fort Lauderdale</div>
-    <div class="data">16/03/2027</div>
-    <div class="preco">R$ 1.612</div>
-    <div class="detalhe">Azul direto VCP → FLL · 8h50</div>
-    <div class="fonte">Menor preço: Kayak</div>
-    <p class="nota">Queda forte (era R$ 2.505), mas com dispersão grande entre sites (Azul de R$ 1.612 a R$ 2.653) e sem confirmação de mala nesse preço — conferir com cautela.</p>
-  </div>
-
-  <div class="card">
-    <div class="rota">Fort Lauderdale volta — Fort Lauderdale → São Paulo</div>
-    <div class="data">24/03/2027</div>
-    <div class="preco">R$ 1.868</div>
-    <div class="detalhe">Azul direto FLL → VCP · 8h45 · com mala</div>
-    <div class="fonte">Menor preço: Skyscanner</div>
-  </div>
-
-  <p class="rodape">Monitoramento 3× ao dia · compra pausada — só vigilância de preço.</p>
+  <footer>Monitoramento 3× ao dia · compra pausada — só vigilância de preço.<br>Buscar pede uma nova varredura da rota · Comprar abre o site do menor preço.</footer>
 </div>
+
+<script>
+const ENDPOINT = 'https://radar-de-passagens.netlify.app/';
+const CHAVE = 'radarPassagens.v1';
+const fmt = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+
+const SEMENTES = [
+  { id:'gru-lis', nome:'Ida São Paulo → Lisboa', data:'16/03/2027', preco:1958, site:'Skyscanner', detalhe:'GOL · 05:05–21:45 via GIG · 13h40', nota:'', alvo:1800, alvoCmp:'<', alvoTexto:'menos de R$ 1.800', historico:[['25/12',1831],['30/12 14:22',1949],['30/12 22:21',1949],['31/12 06:22',1958]], comprar:'https://www.skyscanner.com.br/transport/flights/gru/lis/270316/?adultsv2=1&cabinclass=economy&rtn=0' },
+  { id:'tp82', nome:'Variante TP82 — São Paulo → Madri via Lisboa (desce em Lisboa)', data:'16/03/2027', preco:1807, site:'Google Flights', detalhe:'TAP · TP82 + TP1010 via Lisboa · 13h10', nota:'A leitura de R$ 1.770 no Skyscanner não se confirmou nesta rodada (reverificou acima).', alvo:1797, alvoCmp:'<', alvoTexto:'menos de R$ 1.797', historico:[['26/12',1797],['30/12 14:22',1770],['30/12 22:21',1770],['31/12 06:22',1807]], comprar:'https://www.google.com/travel/flights?q=Flights%20from%20GRU%20to%20MAD%20on%202027-03-16' },
+  { id:'ist-gru', nome:'Volta Istambul → São Paulo', data:'24/03/2027', preco:2997, site:'Google Flights', detalhe:'Air Europa via Madri · 1 escala · bilhete único · 19h45', nota:'Válida: até 1 escala, bilhete único.', alvo:2700, alvoCmp:'<=', alvoTexto:'R$ 2.700 ou menos', historico:[['25/12',3120],['30/12 14:22',3054],['30/12 22:21',2978],['31/12 06:22',2997]], comprar:'https://www.google.com/travel/flights?q=Flights%20from%20IST%20to%20GRU%20on%202027-03-24' },
+  { id:'gru-yyz', nome:'São Paulo → Toronto', data:'16/03/2027', preco:1956, site:'Skyscanner', detalhe:'United via Chicago (ORD) · 1 escala · com mala de mão', nota:'', alvo:1350, alvoCmp:'<', alvoTexto:'R$ 1.350', historico:[['30/12 14:22',1956],['30/12 22:21',1956],['31/12 06:22',1956]], comprar:'https://www.skyscanner.com.br/transport/flights/gru/yyz/270316/?adultsv2=1&cabinclass=economy&rtn=0' },
+  { id:'gru-mia', nome:'Miami ida — São Paulo → Miami', data:'16/03/2027', preco:1669, site:'Skyscanner', detalhe:'Arajet via Punta Cana · com mala de mão', nota:'Sem mala: R$ 1.301 (autotransferência).', alvo:null, alvoCmp:'<', alvoTexto:'', historico:[['30/12 14:22',1660],['30/12 22:21',1623],['31/12 06:22',1669]], comprar:'https://www.skyscanner.com.br/transport/flights/gru/mia/270316/?adultsv2=1&cabinclass=economy&rtn=0' },
+  { id:'mia-gru', nome:'Miami volta — Miami → São Paulo', data:'24/03/2027', preco:1710, site:'Skyscanner', detalhe:'Arajet via Punta Cana · com mala de mão', nota:'Sem mala: R$ 1.425.', alvo:null, alvoCmp:'<', alvoTexto:'', historico:[['30/12 14:22',1798],['30/12 22:21',1710],['31/12 06:22',1710]], comprar:'https://www.skyscanner.com.br/transport/flights/mia/gru/270324/?adultsv2=1&cabinclass=economy&rtn=0' },
+  { id:'vcp-fll', nome:'Fort Lauderdale ida — São Paulo → Fort Lauderdale', data:'16/03/2027', preco:1612, site:'Skyscanner', detalhe:'Azul direto VCP → FLL · 8h50 · com mala de mão', nota:'', alvo:null, alvoCmp:'<', alvoTexto:'', historico:[['30/12 14:22',1612],['30/12 22:21',1612],['31/12 06:22',1612]], comprar:'https://www.skyscanner.com.br/transport/flights/vcp/fll/270316/?adultsv2=1&cabinclass=economy&rtn=0' },
+  { id:'fll-vcp', nome:'Fort Lauderdale volta — Fort Lauderdale → São Paulo', data:'24/03/2027', preco:1702, site:'Skyscanner', detalhe:'Azul direto FLL → VCP · 8h45 · com mala de mão', nota:'', alvo:null, alvoCmp:'<', alvoTexto:'', historico:[['30/12 14:22',1868],['30/12 22:21',1703],['31/12 06:22',1702]], comprar:'https://www.skyscanner.com.br/transport/flights/fll/vcp/270324/?adultsv2=1&cabinclass=economy&rtn=0' }
+];
+
+function carregar() {
+  try {
+    const salvo = JSON.parse(localStorage.getItem(CHAVE) || 'null');
+    if (salvo && Array.isArray(salvo.rotas)) return salvo;
+  } catch (e) {}
+  return { rotas: JSON.parse(JSON.stringify(SEMENTES)), buscas: {} };
+}
+let estado = carregar();
+function salvar() { localStorage.setItem(CHAVE, JSON.stringify(estado)); }
+
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function spark(hist) {
+  if (!hist || hist.length < 2) return '';
+  const vals = hist.map(h => h[1]);
+  const min = Math.min(...vals), max = Math.max(...vals), rg = (max - min) || 1;
+  const w = 86, hgt = 30, pad = 3;
+  const pts = vals.map((v, i) => (pad + i * (w - 2*pad) / (vals.length - 1)).toFixed(1) + ',' + (hgt - pad - (v - min) / rg * (hgt - 2*pad)).toFixed(1)).join(' ');
+  return '<svg class="spark" width="' + w + '" height="' + hgt + '" viewBox="0 0 ' + w + ' ' + hgt + '"><polyline points="' + pts + '" fill="none" stroke="#B98A12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+}
+
+function render() {
+  const box = document.getElementById('cards');
+  if (!estado.rotas.length) {
+    box.innerHTML = '<p class="vazio">Nenhum destino no seu radar.<br>Adicione um destino no formulário acima.</p>';
+    return;
+  }
+  box.innerHTML = estado.rotas.map(r => {
+    const abaixo = r.alvo && r.preco != null && (r.alvoCmp === '<=' ? r.preco <= r.alvo : r.preco < r.alvo);
+    let varHtml = '';
+    if (r.historico && r.historico.length >= 2 && r.preco != null) {
+      const dif = r.preco - r.historico[r.historico.length - 2][1];
+      varHtml = dif === 0 ? '<span class="var zero">sem variação</span>'
+        : dif > 0 ? '<span class="var sobe">▲ +' + fmt(dif) + '</span>'
+        : '<span class="var desce">▼ −' + fmt(-dif) + '</span>';
+    }
+    const hist = (r.historico || []).map(h => '<div>' + esc(h[0]) + '<b>' + fmt(h[1]) + '</b></div>').join('');
+    const busca = estado.buscas[r.id];
+    return '<div class="card">' +
+      '<h2>' + esc(r.nome) + '</h2>' +
+      '<div class="meta">' + esc(r.data) + ' · só ida · 1 adulto · só mala de mão</div>' +
+      '<div class="linha">' +
+        (r.preco != null ? '<span class="preco">' + fmt(r.preco) + '</span>' : '<span class="preco espera">Aguardando primeira varredura</span>') +
+        (abaixo ? '<span class="selo">ABAIXO DO ALVO</span>' : '') + varHtml +
+      '</div>' +
+      (r.detalhe ? '<div class="det">' + esc(r.detalhe) + (r.site ? ' · <span class="site">menor preço no ' + esc(r.site) + '</span>' : '') + '</div>' : '') +
+      (r.nota ? '<div class="nota">' + esc(r.nota) + '</div>' : '') +
+      (r.alvo ? '<div class="alvo">Alvo: <b>' + esc(r.alvoTexto || fmt(r.alvo)) + '</b></div>' : '') +
+      (hist ? '<div class="rodape-card"><div class="hist">' + hist + '</div>' + spark(r.historico) + '</div>' : '') +
+      '<div class="busca-ok" id="busca-' + r.id + '"' + (busca ? ' style="display:block"' : '') + '>' +
+        (busca ? '🔍 Busca solicitada às ' + esc(busca) + ' — o preço atualiza na próxima varredura.' : '') +
+      '</div>' +
+      '<div class="card-acoes">' +
+        '<button class="btn-buscar" type="button" data-buscar="' + r.id + '">🔍 Buscar</button>' +
+        '<a class="btn-comprar" href="' + esc(r.comprar) + '" target="_blank" rel="noopener">🛒 Comprar</a>' +
+        '<button class="btn-excluir" type="button" data-excluir="' + r.id + '">Excluir</button>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+  box.querySelectorAll('[data-buscar]').forEach(b => b.addEventListener('click', () => buscar(b.getAttribute('data-buscar'))));
+  box.querySelectorAll('[data-excluir]').forEach(b => b.addEventListener('click', () => excluir(b.getAttribute('data-excluir'))));
+}
+
+async function buscar(id) {
+  const r = estado.rotas.find(x => x.id === id);
+  if (!r) return;
+  try {
+    await fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ 'form-name': 'busca-agora', rota: r.nome }).toString() });
+  } catch (e) {}
+  estado.buscas[id] = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  salvar();
+  render();
+  const el = document.getElementById('busca-' + id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function excluir(id) {
+  const r = estado.rotas.find(x => x.id === id);
+  if (!r || !confirm('Excluir "' + r.nome + '" do seu radar?')) return;
+  estado.rotas = estado.rotas.filter(x => x.id !== id);
+  delete estado.buscas[id];
+  salvar();
+  render();
+}
+
+document.getElementById('formAdd').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const origem = document.getElementById('f-origem').value.trim();
+  const destino = document.getElementById('f-destino').value.trim();
+  const dataISO = document.getElementById('f-data').value;
+  const alvoVal = document.getElementById('f-alvo').value;
+  if (!origem || !destino || !dataISO) return;
+  const partes = dataISO.split('-');
+  const dataBR = partes[2] + '/' + partes[1] + '/' + partes[0];
+  const alvo = alvoVal ? parseInt(alvoVal, 10) : null;
+  const nova = {
+    id: 'u' + Date.now(),
+    nome: origem + ' → ' + destino,
+    data: dataBR,
+    preco: null, site: '', detalhe: '', nota: '',
+    alvo: alvo, alvoCmp: '<', alvoTexto: alvo ? 'menos de ' + fmt(alvo) : '',
+    historico: [],
+    comprar: 'https://www.google.com/travel/flights?q=' + encodeURIComponent('Flights from ' + origem + ' to ' + destino + ' on ' + dataISO)
+  };
+  estado.rotas.push(nova);
+  salvar();
+  render();
+  e.target.reset();
+  const ok = document.getElementById('okMsg');
+  ok.style.display = 'block';
+  ok.scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+
+render();
+</script>
 </body>
 </html>

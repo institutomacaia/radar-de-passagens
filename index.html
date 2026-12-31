@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Radar de Passagens — Março/2027</title>
+<meta name="theme-color" content="#0F172A">
 <meta property="og:type" content="website">
 <meta property="og:title" content="✈️ Radar de Passagens — Março/2027">
 <meta property="og:description" content="Menores preços vigiados 3× ao dia: Lisboa R$ 1.949 · Variante TP82 R$ 1.770 (abaixo do alvo) · Volta de Istambul, Miami, Fort Lauderdale e Toronto. Toque para abrir o radar.">
@@ -15,15 +16,426 @@
 <meta name="twitter:title" content="✈️ Radar de Passagens — Março/2027">
 <meta name="twitter:description" content="Menores preços vigiados 3× ao dia: Lisboa R$ 1.949 · Variante TP82 R$ 1.770 (abaixo do alvo) · Volta de Istambul, Miami, Fort Lauderdale e Toronto.">
 <meta name="twitter:image" content="https://institutomacaia.github.io/radar-de-passagens/og-image.png">
-<meta http-equiv="refresh" content="0; url=https://radar-de-passagens.netlify.app/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  body { font-family:-apple-system,'Segoe UI',Roboto,sans-serif; background:#0F172A; color:#E2E8F0; text-align:center; padding:60px 20px; }
-  a { color:#FACC15; font-weight:700; font-size:18px; }
+  :root { --bg:#0F172A; --bg2:#1E293B; --line:#334155; --amarelo:#FACC15; --card:#F8FAFC; --ink:#0F172A; --mut:#64748B; --verde:#1E7B34; --vermelho:#C0452F; --dourado:#B98A12; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Inter',-apple-system,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:#E2E8F0; }
+  .wrap { max-width:660px; margin:0 auto; padding:22px 14px 44px; }
+  header { text-align:center; padding:8px 4px 4px; }
+  .aviao { font-size:40px; line-height:1; }
+  h1 { font-family:'Anton',sans-serif; font-weight:400; font-size:34px; letter-spacing:1px; color:var(--amarelo); margin-top:8px; text-transform:uppercase; }
+  .sub { color:#94A3B8; font-size:13px; margin-top:6px; line-height:1.55; }
+  .individual { display:inline-block; margin-top:12px; background:rgba(250,204,21,.12); border:1px solid rgba(250,204,21,.55); color:var(--amarelo); font-size:12px; font-weight:700; padding:6px 12px; border-radius:999px; }
+  .acoes-topo { display:flex; gap:10px; margin-top:14px; }
+  .btn-topo { flex:1; background:#fff; color:var(--ink); border:none; border-radius:11px; padding:11px 8px; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit; }
+  .btn-topo:active { background:#FDE68A; }
+  .dica-ios { display:none; margin-top:12px; background:#FFFBEB; border:1px solid #FDE68A; color:#854D0E; border-radius:11px; padding:11px 13px; font-size:13px; line-height:1.5; text-align:left; }
+  .card { background:var(--card); color:var(--ink); border-radius:16px; padding:18px; margin-top:14px; box-shadow:0 4px 18px rgba(0,0,0,.35); }
+  .card h2 { font-size:16px; font-weight:700; line-height:1.35; }
+  .meta { color:var(--mut); font-size:12px; margin-top:3px; }
+  .linha { display:flex; align-items:center; gap:10px; margin-top:12px; flex-wrap:wrap; }
+  .preco { font-size:31px; font-weight:800; letter-spacing:-.5px; }
+  .preco.espera { font-size:19px; color:var(--mut); }
+  .selo { background:var(--verde); color:#fff; font-size:10.5px; font-weight:800; padding:4px 9px; border-radius:999px; letter-spacing:.5px; }
+  .selo.agora { background:#0E7490; }
+  .var { font-size:13px; font-weight:700; }
+  .var.sobe { color:var(--vermelho); } .var.desce { color:var(--verde); } .var.zero { color:var(--mut); font-weight:600; }
+  .det { font-size:13.5px; margin-top:7px; color:#334155; line-height:1.45; }
+  .det .site { color:var(--dourado); font-weight:700; }
+  .nota { color:var(--mut); font-size:12.5px; margin-top:4px; line-height:1.45; }
+  .alvo { color:var(--mut); font-size:12.5px; margin-top:6px; }
+  .alvo b { color:var(--ink); }
+  .rodape-card { display:flex; justify-content:space-between; align-items:flex-end; margin-top:12px; border-top:1px solid #E2E8F0; padding-top:10px; gap:10px; }
+  .hist { display:flex; gap:13px; flex-wrap:wrap; }
+  .hist div { font-size:10.5px; color:var(--mut); text-align:center; }
+  .hist b { display:block; color:var(--ink); font-size:12px; margin-top:1px; }
+  .spark { flex:none; opacity:.9; }
+  .busca-ok { display:none; margin-top:12px; background:#FEF9C3; border:1px solid #FDE68A; color:#854D0E; border-radius:10px; padding:10px 12px; font-size:13px; font-weight:600; line-height:1.45; }
+  .busca-ok.buscando { background:#E0F2FE; border-color:#BAE6FD; color:#075985; }
+  .card-acoes { display:flex; gap:9px; margin-top:14px; flex-wrap:wrap; }
+  .btn-buscar { flex:1 1 130px; background:var(--amarelo); color:var(--ink); border:none; border-radius:10px; padding:12px; font-size:14.5px; font-weight:800; cursor:pointer; font-family:inherit; }
+  .btn-buscar:active { filter:brightness(.93); }
+  .btn-buscar:disabled { opacity:.55; cursor:default; }
+  .btn-comprar { flex:1 1 130px; text-align:center; text-decoration:none; background:var(--verde); color:#fff; border-radius:10px; padding:12px; font-size:14.5px; font-weight:700; }
+  .btn-excluir { background:#fff; color:var(--vermelho); border:1px solid #F0C6BE; border-radius:10px; padding:12px 15px; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit; }
+  .whats { background:linear-gradient(135deg,#1EBE5B,#25D366); border:none; cursor:pointer; text-align:center; }
+  .whats .t { font-size:19px; font-weight:800; color:#fff; }
+  .whats .s { font-size:13px; color:#E9FBF0; margin-top:4px; }
+  .add { background:#FFFBEB; border:1.5px dashed #D9B93B; }
+  .add h2 { font-size:16px; }
+  .add p { color:var(--mut); font-size:12.5px; margin-top:4px; line-height:1.45; }
+  form { margin-top:14px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  form label { font-size:11.5px; font-weight:700; color:var(--ink); letter-spacing:.3px; text-transform:uppercase; }
+  form input, form select { width:100%; margin-top:5px; padding:11px 12px; border:1px solid #CBD5E1; border-radius:10px; font-size:15px; background:#fff; color:var(--ink); font-family:inherit; }
+  form input:focus, form select:focus { outline:2px solid #FDE68A; border-color:var(--amarelo); }
+  form input:disabled { background:#F1F5F9; color:#94A3B8; }
+  .full { grid-column:1 / -1; }
+  form button { grid-column:1 / -1; background:var(--bg); color:#fff; border:none; border-radius:11px; padding:13px; font-size:15px; font-weight:700; cursor:pointer; font-family:inherit; }
+  .ok { display:none; margin-top:12px; background:#E7F4EA; border:1px solid #BFE3C8; color:var(--verde); border-radius:10px; padding:11px 13px; font-size:13.5px; font-weight:600; line-height:1.45; }
+  .vazio { text-align:center; color:#94A3B8; font-size:14px; padding:26px 10px 6px; line-height:1.6; }
+  footer { text-align:center; color:#64748B; font-size:12px; margin-top:22px; line-height:1.65; }
 </style>
 </head>
 <body>
-<p style="font-size:40px">✈️</p>
-<p>Abrindo o <b>Radar de Passagens</b>…</p>
-<p><a href="https://radar-de-passagens.netlify.app/">Toque aqui se não abrir sozinho</a></p>
+<div class="wrap">
+  <header>
+    <div class="aviao">✈️</div>
+    <h1>Radar de Passagens</h1>
+    <p class="sub">Menores preços vigiados 3× ao dia · 1 adulto · mala de mão<br>Última varredura: <b id="sweep">…</b></p>
+    <span class="individual">🔒 Seu radar individual — suas rotas ficam salvas neste aparelho</span>
+    <div class="acoes-topo">
+      <button class="btn-topo" id="btnFixar" type="button">📲 Fixar no celular</button>
+      <button class="btn-topo" id="btnExportar" type="button">⬇ Exportar</button>
+    </div>
+    <div class="dica-ios" id="dicaIos">No iPhone: toque em <b>Compartilhar</b> (o quadrado com a seta pra cima, na barra do navegador) e depois em <b>“Adicionar à Tela de Início”</b>. O Radar vira um ícone na sua área de trabalho.</div>
+  </header>
+
+  <div class="card add">
+    <h2>➕ Adicionar destino</h2>
+    <p>Preencha e envie: o destino entra no seu radar e a primeira varredura é pedida na hora.</p>
+    <form name="novo-destino" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="formAdd">
+      <input type="hidden" name="form-name" value="novo-destino">
+      <p style="display:none"><label>Não preencha: <input name="bot-field"></label></p>
+      <div><label for="f-origem">Origem</label><input id="f-origem" name="origem" required placeholder="Ex.: São Paulo (GRU)"></div>
+      <div><label for="f-destino">Destino</label><input id="f-destino" name="destino" required placeholder="Ex.: Lisboa (LIS)"></div>
+      <div><label for="f-tipo">Tipo de viagem</label>
+        <select id="f-tipo" name="tipo">
+          <option value="so-ida" selected>Só ida</option>
+          <option value="ida-e-volta">Ida e volta</option>
+        </select>
+      </div>
+      <div><label for="f-passageiros">Pessoas</label><input id="f-passageiros" name="passageiros" type="number" min="1" max="9" step="1" value="1" required></div>
+      <div><label for="f-data">Data da ida</label><input id="f-data" name="data" type="date" required></div>
+      <div><label for="f-volta">Data da volta</label><input id="f-volta" name="volta" type="date" disabled></div>
+      <div><label for="f-alvo">Alvo de preço (opcional)</label><input id="f-alvo" name="alvo" type="number" min="0" step="1" placeholder="R$"></div>
+      <div><label for="f-multi">Multitrechos (opcional)</label><input id="f-multi" name="multitrechos" placeholder="Ex.: GRU → LIS → IST"></div>
+      <div class="full"><label for="f-obs">Observação (opcional)</label><input id="f-obs" name="observacao" placeholder="Ex.: só voo direto, mala de mão"></div>
+      <button type="submit">Adicionar ao meu radar</button>
+    </form>
+    <div class="ok" id="okMsg">✓ Destino adicionado ao seu radar! A primeira varredura já foi pedida — o preço aparece no cartão assim que ela terminar.</div>
+  </div>
+
+  <div class="card whats" id="cardWhats">
+    <div class="t">💬 Enviar pelo WhatsApp</div>
+    <div class="s">Toque para abrir o WhatsApp com o resumo de preços pronto</div>
+  </div>
+
+  <div id="cards"></div>
+
+  <div class="card">
+    <h2>⏰ Programar rodadas</h2>
+    <p class="nota">Rodadas atuais: ±06:11 · 14:22 · 22:21. Defina até 3 horários por dia:</p>
+    <form name="programar-rodadas" method="POST" data-netlify="true" id="formProg">
+      <input type="hidden" name="form-name" value="programar-rodadas">
+      <div><label for="p-r1">Rodada 1</label><input id="p-r1" name="rodada1" type="time"></div>
+      <div><label for="p-r2">Rodada 2</label><input id="p-r2" name="rodada2" type="time"></div>
+      <div><label for="p-r3">Rodada 3</label><input id="p-r3" name="rodada3" type="time"></div>
+      <button type="submit">Salvar programação</button>
+    </form>
+    <div class="ok" id="okProg">✓ Programação recebida! Aplico na próxima checagem (até 30 min).</div>
+  </div>
+
+  <footer>Monitoramento 3× ao dia · compra pausada — só vigilância de preço.<br>Buscar roda uma varredura nova da rota na hora e atualiza o cartão · Comprar abre o site do menor preço.</footer>
+</div>
+
+<form name="remover-destino" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="formRemover" style="display:none">
+  <input type="hidden" name="form-name" value="remover-destino">
+  <p style="display:none"><label>Não preencha: <input name="bot-field"></label></p>
+  <input type="hidden" name="rota" id="removerRota" value="">
+</form>
+<form name="busca-agora" method="POST" data-netlify="true" style="display:none">
+  <input type="hidden" name="form-name" value="busca-agora">
+  <input type="hidden" name="rota" value="">
+  <input type="hidden" name="tipo" value="">
+  <input type="hidden" name="passageiros" value="">
+</form>
+<script>
+const CHAVE = 'radarPassagens.v1';
+const POLL_MS = 20000, POLL_MAX = 6 * 60 * 1000;
+const fmt = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const tipoLabel = t => t === 'ida-e-volta' ? 'Ida e volta' : 'Só ida';
+
+let precosServidor = null;   // conteúdo de precos.json
+let estado = carregar();     // radar individual (localStorage)
+const timers = {};           // polling por rota
+
+function carregar() {
+  try {
+    const salvo = JSON.parse(localStorage.getItem(CHAVE) || 'null');
+    if (salvo && Array.isArray(salvo.rotas)) { salvo.buscando = {}; salvo.agora = {}; return salvo; }
+  } catch (e) {}
+  return { rotas: null, buscas: {}, buscando: {}, agora: {} };
+}
+function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify({ rotas: estado.rotas, buscas: estado.buscas })); } catch (e) {} }
+
+async function baixarPrecos() {
+  const r = await fetch('precos.json?t=' + Date.now(), { cache: 'no-store' });
+  if (!r.ok) throw new Error('precos.json ' + r.status);
+  return r.json();
+}
+
+function mesclar(servidor) {
+  if (!servidor || !Array.isArray(servidor.rotas)) return;
+  document.getElementById('sweep').textContent = servidor.ultimaVarredura || '—';
+  if (!estado.rotas) {
+    // primeira visita: semeia o radar individual com as rotas do servidor
+    estado.rotas = servidor.rotas.map(r => Object.assign({}, r, { tipo: 'so-ida', passageiros: 1, voltaData: '' }));
+    salvar();
+    return;
+  }
+  estado.rotas.forEach(local => {
+    const s = servidor.rotas.find(x => x.id === local.id) || servidor.rotas.find(x => x.nome === local.nome);
+    if (!s) return;
+    ['preco','site','detalhe','nota','alvo','alvoCmp','alvoTexto','historico','comprar','atualizadoEm','data'].forEach(k => { if (s[k] !== undefined) local[k] = s[k]; });
+  });
+  salvar();
+}
+
+function spark(hist) {
+  if (!hist || hist.length < 2) return '';
+  const vals = hist.map(h => h[1]);
+  const min = Math.min(...vals), max = Math.max(...vals), rg = (max - min) || 1;
+  const w = 86, hgt = 30, pad = 3;
+  const pts = vals.map((v, i) => (pad + i * (w - 2*pad) / (vals.length - 1)).toFixed(1) + ',' + (hgt - pad - (v - min) / rg * (hgt - 2*pad)).toFixed(1)).join(' ');
+  return '<svg class="spark" width="' + w + '" height="' + hgt + '" viewBox="0 0 ' + w + ' ' + hgt + '"><polyline points="' + pts + '" fill="none" stroke="#B98A12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+}
+
+function metaRota(r) {
+  let m = esc(r.data) + ' · ' + tipoLabel(r.tipo);
+  if (r.tipo === 'ida-e-volta' && r.voltaData) m += ' · volta ' + esc(r.voltaData);
+  m += ' · ' + (r.passageiros || 1) + ((r.passageiros || 1) > 1 ? ' pessoas' : ' pessoa') + ' · só mala de mão';
+  return m;
+}
+
+function render() {
+  const box = document.getElementById('cards');
+  const rotas = estado.rotas || [];
+  if (!rotas.length) {
+    box.innerHTML = '<p class="vazio">Nenhum destino no seu radar.<br>Adicione um destino no formulário acima.</p>';
+    return;
+  }
+  box.innerHTML = rotas.map(r => {
+    const abaixo = r.alvo && r.preco != null && (r.alvoCmp === '<=' ? r.preco <= r.alvo : r.preco < r.alvo);
+    let varHtml = '';
+    if (r.historico && r.historico.length >= 2 && r.preco != null) {
+      const dif = r.preco - r.historico[r.historico.length - 2][1];
+      varHtml = dif === 0 ? '<span class="var zero">sem variação</span>'
+        : dif > 0 ? '<span class="var sobe">▲ +' + fmt(dif) + '</span>'
+        : '<span class="var desce">▼ −' + fmt(-dif) + '</span>';
+    }
+    const hist = (r.historico || []).map(h => '<div>' + esc(h[0]) + '<b>' + fmt(h[1]) + '</b></div>').join('');
+    const buscando = !!estado.buscando[r.id];
+    const busca = estado.buscas[r.id];
+    const agora = estado.agora[r.id];
+    let statusHtml = '';
+    if (buscando) {
+      statusHtml = '<div class="busca-ok buscando" style="display:block">🔍 Buscando agora… a varredura roda nos sites e o preço deste cartão atualiza sozinho quando ela terminar.</div>';
+    } else if (busca) {
+      statusHtml = '<div class="busca-ok" style="display:block">🔍 Busca solicitada às ' + esc(busca) + ' — a varredura está a caminho; o preço novo aparece aqui assim que ela terminar.</div>';
+    }
+    return '<div class="card">' +
+      '<h2>' + esc(r.nome) + '</h2>' +
+      '<div class="meta">' + metaRota(r) + '</div>' +
+      '<div class="linha">' +
+        (r.preco != null ? '<span class="preco">' + fmt(r.preco) + '</span>' : '<span class="preco espera">Aguardando primeira varredura</span>') +
+        (abaixo ? '<span class="selo">ABAIXO DO ALVO</span>' : '') +
+        (agora ? '<span class="selo agora">ATUALIZADO AGORA</span>' : '') + varHtml +
+      '</div>' +
+      (r.detalhe ? '<div class="det">' + esc(r.detalhe) + (r.site ? ' · <span class="site">menor preço no ' + esc(r.site) + '</span>' : '') + '</div>' : '') +
+      (r.nota ? '<div class="nota">' + esc(r.nota) + '</div>' : '') +
+      (r.alvo ? '<div class="alvo">Alvo: <b>' + esc(r.alvoTexto || fmt(r.alvo)) + '</b></div>' : '') +
+      (hist ? '<div class="rodape-card"><div class="hist">' + hist + '</div>' + spark(r.historico) + '</div>' : '') +
+      statusHtml +
+      '<div class="card-acoes">' +
+        '<button class="btn-buscar" type="button" data-buscar="' + r.id + '"' + (buscando ? ' disabled' : '') + '>🔍 Buscar</button>' +
+        '<a class="btn-comprar" href="' + esc(r.comprar || '#') + '" target="_blank" rel="noopener">🛒 Comprar</a>' +
+        '<button class="btn-excluir" type="button" data-excluir="' + r.id + '">Excluir</button>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+  box.querySelectorAll('[data-buscar]').forEach(b => b.addEventListener('click', () => buscar(b.getAttribute('data-buscar'))));
+  box.querySelectorAll('[data-excluir]').forEach(b => b.addEventListener('click', () => excluir(b.getAttribute('data-excluir'))));
+}
+
+const FORM_ENDPOINT = 'https://radar-de-passagens.netlify.app/';
+async function postForm(campos) {
+  await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams(campos).toString() });
+}
+
+function pararPolling(id) { if (timers[id]) { clearInterval(timers[id]); delete timers[id]; } }
+
+function iniciarPolling(r) {
+  pararPolling(r.id);
+  const antes = r.atualizadoEm || null;
+  const inicio = Date.now();
+  timers[r.id] = setInterval(async () => {
+    if (Date.now() - inicio > POLL_MAX) {
+      pararPolling(r.id);
+      delete estado.buscando[r.id];
+      estado.buscas[r.id] = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      salvar(); render();
+      return;
+    }
+    try {
+      const servidor = await baixarPrecos();
+      const s = (servidor.rotas || []).find(x => x.id === r.id) || (servidor.rotas || []).find(x => x.nome === r.nome);
+      if (s && s.atualizadoEm && s.atualizadoEm !== antes) {
+        pararPolling(r.id);
+        delete estado.buscando[r.id];
+        delete estado.buscas[r.id];
+        estado.agora[r.id] = Date.now();
+        precosServidor = servidor;
+        mesclar(servidor);
+        render();
+        const el = document.querySelector('[data-buscar="' + r.id + '"]');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    } catch (e) {}
+  }, POLL_MS);
+}
+
+async function buscar(id) {
+  const r = estado.rotas.find(x => x.id === id);
+  if (!r || estado.buscando[id]) return;
+  estado.buscando[id] = true;
+  delete estado.agora[id];
+  render();
+  try {
+    await postForm({ 'form-name': 'busca-agora', rota: r.nome, tipo: tipoLabel(r.tipo), passageiros: String(r.passageiros || 1) });
+  } catch (e) {}
+  iniciarPolling(r);
+}
+
+async function excluir(id) {
+  const r = estado.rotas.find(x => x.id === id);
+  if (!r || !confirm('Excluir "' + r.nome + '" do seu radar?')) return;
+  pararPolling(id);
+  estado.rotas = estado.rotas.filter(x => x.id !== id);
+  delete estado.buscas[id]; delete estado.buscando[id]; delete estado.agora[id];
+  salvar(); render();
+  try { await postForm({ 'form-name': 'remover-destino', rota: r.nome }); } catch (e) {}
+}
+
+function brData(iso) { const p = (iso || '').split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : ''; }
+
+const campoVolta = document.getElementById('f-volta');
+document.getElementById('f-tipo').addEventListener('change', (e) => {
+  const iv = e.target.value === 'ida-e-volta';
+  campoVolta.disabled = !iv;
+  if (iv) campoVolta.setAttribute('required', ''); else { campoVolta.removeAttribute('required'); campoVolta.value = ''; }
+});
+
+document.getElementById('formAdd').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const form = e.target;
+  const origem = document.getElementById('f-origem').value.trim();
+  const destino = document.getElementById('f-destino').value.trim();
+  const dataISO = document.getElementById('f-data').value;
+  const tipo = document.getElementById('f-tipo').value;
+  const passageiros = Math.max(1, parseInt(document.getElementById('f-passageiros').value, 10) || 1);
+  const voltaISO = tipo === 'ida-e-volta' ? campoVolta.value : '';
+  const alvoVal = document.getElementById('f-alvo').value;
+  if (!origem || !destino || !dataISO) return;
+  const alvo = alvoVal ? parseInt(alvoVal, 10) : null;
+  try { await postForm(Object.fromEntries(new FormData(form))); } catch (err) {}
+  const nova = {
+    id: 'u' + Date.now(),
+    nome: origem + ' → ' + destino,
+    data: brData(dataISO),
+    tipo: tipo, passageiros: passageiros, voltaData: brData(voltaISO),
+    preco: null, site: '', detalhe: '', nota: '',
+    alvo: alvo, alvoCmp: '<', alvoTexto: alvo ? 'menos de ' + fmt(alvo) : '',
+    historico: [], atualizadoEm: null,
+    comprar: 'https://www.google.com/travel/flights?q=' + encodeURIComponent('Flights from ' + origem + ' to ' + destino + ' on ' + dataISO)
+  };
+  estado.rotas.push(nova);
+  if (tipo === 'ida-e-volta' && voltaISO) {
+    estado.rotas.push({
+      id: 'u' + (Date.now() + 1),
+      nome: destino + ' → ' + origem,
+      data: brData(voltaISO),
+      tipo: 'so-ida', passageiros: passageiros, voltaData: '',
+      preco: null, site: '', detalhe: '', nota: 'Volta da rota ' + nova.nome + '.',
+      alvo: null, alvoCmp: '<', alvoTexto: '', historico: [], atualizadoEm: null,
+      comprar: 'https://www.google.com/travel/flights?q=' + encodeURIComponent('Flights from ' + destino + ' to ' + origem + ' on ' + voltaISO)
+    });
+  }
+  salvar(); render();
+  form.reset();
+  document.getElementById('f-passageiros').value = '1';
+  campoVolta.disabled = true;
+  const ok = document.getElementById('okMsg');
+  ok.style.display = 'block';
+  ok.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  iniciarPolling(nova);
+  estado.buscando[nova.id] = true; render();
+});
+
+/* Fixar no celular */
+let promptInstalacao = null;
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); promptInstalacao = e; });
+document.getElementById('btnFixar').addEventListener('click', async () => {
+  if (promptInstalacao) { promptInstalacao.prompt(); promptInstalacao = null; return; }
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  if (ios) { const d = document.getElementById('dicaIos'); d.style.display = 'block'; d.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  alert('Para fixar: abra o menu do navegador (⋮) e toque em "Instalar app" ou "Adicionar à tela inicial".');
+});
+
+/* Exportar */
+document.getElementById('btnExportar').addEventListener('click', async () => {
+  const rotas = (estado.rotas || []).filter(r => r.preco != null);
+  const uv = precosServidor ? precosServidor.ultimaVarredura : '';
+  const linhas = [['Rota','Data','Tipo','Pessoas','Menor preço (R$)','Site','Detalhe','Alvo (R$)','Última varredura']];
+  rotas.forEach(r => linhas.push([r.nome, r.data, tipoLabel(r.tipo), r.passageiros || 1, r.preco, r.site, r.detalhe, r.alvo || '', uv]));
+  const csv = linhas.map(l => l.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(';')).join('\n');
+  const resumo = '✈️ Radar de Passagens — varredura ' + uv + '\n' + rotas.map(r => '• ' + r.nome + ' (' + r.data + '): ' + fmt(r.preco) + ' no ' + r.site).join('\n');
+  const arquivo = new File(['\ufeff' + csv], 'radar-de-passagens.csv', { type: 'text/csv' });
+  if (navigator.canShare && navigator.canShare({ files: [arquivo] })) {
+    try { await navigator.share({ files: [arquivo], text: resumo, title: 'Radar de Passagens' }); return; } catch (e) {}
+  }
+  if (navigator.share) { try { await navigator.share({ text: resumo, title: 'Radar de Passagens' }); return; } catch (e) {} }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(arquivo);
+  a.download = 'radar-de-passagens.csv';
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+/* WhatsApp */
+document.getElementById('cardWhats').addEventListener('click', () => {
+  const rotas = (estado.rotas || []).filter(r => r.preco != null);
+  const uv = precosServidor ? precosServidor.ultimaVarredura : '';
+  const texto = '✈️ *Radar de Passagens* — varredura ' + uv + '\n' +
+    rotas.map(r => '• ' + r.nome + ' (' + r.data + '): *' + fmt(r.preco) + '*').join('\n') +
+    '\n\nhttps://institutomacaia.github.io/radar-de-passagens/';
+  window.open('https://wa.me/?text=' + encodeURIComponent(texto), '_blank');
+});
+
+/* Programar rodadas */
+document.getElementById('formProg').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  try {
+    await postForm(Object.fromEntries(new FormData(e.target)));
+    document.getElementById('okProg').style.display = 'block';
+  } catch (err) { alert('Não consegui enviar agora. Tente de novo em instantes.'); }
+});
+
+/* Abertura: baixa os preços do servidor, mescla no radar individual e renderiza */
+(async () => {
+  try {
+    precosServidor = await baixarPrecos();
+    mesclar(precosServidor);
+  } catch (e) {
+    document.getElementById('sweep').textContent = 'indisponível agora';
+    if (!estado.rotas) estado.rotas = [];
+  }
+  render();
+})();
+</script>
 </body>
 </html>
